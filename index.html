@@ -126,6 +126,8 @@ details[open] summary::before{content:"–"}
 .vid{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--acc);text-decoration:none}
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .up input[type=file]{padding:8px}
+.gif{display:block;width:100%;height:auto;border-radius:14px;margin:6px 0 4px;background:#000}
+.thm{width:58px;height:58px;object-fit:cover;border-radius:12px;flex:none;background:#000;cursor:pointer}
 .yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 4px}
 .yt.v{aspect-ratio:9/16;max-width:300px;margin-inline:auto}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -385,36 +387,12 @@ function phase(ms){const T=3600,m=ms%T;if(m<1200)return ease(m/1200);if(m<1550)r
 return {P,guess,draw,phase,eqFor,keys:Object.keys(P)};
 })();
 /* ANIM-END */
-const SAMPLE={v:2,cfg:{title:"Meu treino",goal:3,f2:1},workouts:[
- {id:"SA",name:"Superior A",focus:"Superior A",day:1,ex:[
-  {id:"sa1",name:"Supino reto no smith",sets:4,reps:"6-9",kg:0,rest:120,how:"Banco centralizado para a barra descer na linha do peito.\nEscápulas juntas e para baixo, pés firmes no chão.\nDesça controlando até quase encostar no peito e empurre sem tirar o quadril do banco."},
-  {id:"sa2",name:"Puxada aberta (supinada)",sets:3,reps:"8-12",kg:0,rest:90,how:"Coxas travadas no apoio, peito aberto.\nPuxe a barra até o alto do peito levando os cotovelos para baixo e para trás.\nSuba devagar até esticar os braços, sem balançar o tronco."},
-  {id:"sa3",name:"Remada máquina (pronada)",sets:3,reps:"8-12",kg:0,rest:90,how:"Peito apoiado, coluna neutra.\nPuxe as pegadas levando os cotovelos para trás e junte as escápulas.\nVolte devagar alongando bem as costas."},
-  {id:"sa4",name:"Crucifixo peitoral na máquina",sets:3,reps:"10-12",kg:0,rest:60,how:"Regule o banco para as pegadas ficarem na altura do peito.\nCotovelos levemente dobrados e fixos.\nFeche apertando o peito e volte até sentir alongar."},
-  {id:"sa5",name:"Elevação lateral com halteres",sets:3,reps:"12-15",kg:0,rest:60,how:"Tronco levemente à frente, cotovelos um pouco dobrados.\nSuba os braços para o lado até a linha dos ombros.\nDesça devagar, sem embalo."},
-  {id:"sa6",name:"Tríceps testa barra reta na polia",sets:3,reps:"10-12",kg:0,rest:60,how:"Cotovelos apontados para cima e parados.\nLeve a barra em direção à testa dobrando só o cotovelo.\nEstenda totalmente apertando o tríceps."},
-  {id:"sa7",name:"Rosca direta com barra W",sets:3,reps:"8-12",kg:0,rest:60,how:"Cotovelos colados ao lado do corpo.\nSuba a barra sem jogar o tronco para trás.\nDesça controlando até quase esticar os braços."},
-  {id:"sa8",name:"Abdominal em pé na polia",sets:3,reps:"12-15",kg:0,rest:45,how:"Corda na polia alta, mãos perto da cabeça.\nEnrole o tronco para baixo contraindo o abdômen, sem mexer o quadril.\nVolte devagar."}]},
- {id:"IN",name:"Inferior",focus:"Inferior",day:3,ex:[
-  {id:"in1",name:"Agachamento hack na máquina",sets:4,reps:"6-10",kg:0,rest:120,how:"Pés no meio da plataforma, largura dos ombros.\nDesça até pelo menos 90° no joelho, joelhos na direção dos pés.\nSuba empurrando a plataforma, sem travar os joelhos."},
-  {id:"in2",name:"Stiff com halteres",sets:3,reps:"8-10",kg:0,rest:90,how:"Joelhos levemente dobrados e fixos, coluna neutra.\nDesça os halteres rente às pernas levando o quadril para trás.\nSuba contraindo glúteo e posterior."},
-  {id:"in3",name:"Leg press 45",sets:3,reps:"10-12",kg:0,rest:90,how:"Lombar e quadril colados no encosto.\nDesça até uns 90° no joelho sem o quadril sair do banco.\nEmpurre sem travar os joelhos."},
-  {id:"in4",name:"Cadeira flexora",sets:3,reps:"10-12",kg:0,rest:60,how:"Joelho alinhado com o eixo da máquina, coxa presa no apoio.\nPuxe os calcanhares para baixo e para trás.\nVolte devagar."},
-  {id:"in5",name:"Cadeira extensora",sets:3,reps:"12-15",kg:0,rest:60,how:"Joelho alinhado com o eixo da máquina.\nEstenda as pernas e segure 1 segundo no topo.\nDesça controlando."},
-  {id:"in6",name:"Panturrilha em pé na máquina",sets:4,reps:"10-15",kg:0,rest:45,how:"Ponta dos pés na plataforma, joelhos esticados.\nSuba o máximo e segure 1 segundo.\nDesça até alongar bem."},
-  {id:"in7",name:"Abdominal infra",sets:3,reps:"12-15",kg:0,rest:45,how:"Lombar colada no chão ou no apoio.\nSuba as pernas tirando o quadril do chão no final.\nDesça devagar sem relaxar o abdômen."}]},
- {id:"SB",name:"Superior B",focus:"Superior B",day:4,ex:[
-  {id:"sb1",name:"Supino inclinado com halteres",sets:3,reps:"6-10",kg:0,rest:120,how:"Banco a uns 30°.\nDesça os halteres até a linha do peito, cotovelos uns 45° do corpo.\nSuba aproximando os halteres sem bater."},
-  {id:"sb2",name:"Remada baixa com triângulo",sets:3,reps:"8-12",kg:0,rest:90,how:"Peito para frente, coluna reta.\nPuxe o triângulo até o umbigo com os cotovelos rentes ao corpo.\nVolte esticando os braços sem curvar as costas."},
-  {id:"sb3",name:"Máquina nova (supinada) ou puxada neutra",sets:3,reps:"8-12",kg:0,rest:90,how:"Peito aberto, ombros para baixo.\nPuxe levando os cotovelos em direção ao quadril.\nVolte devagar até esticar os braços."},
-  {id:"sb4",name:"Desenvolvimento sentado com halteres",sets:3,reps:"8-10",kg:0,rest:90,how:"Costas apoiadas, halteres na altura das orelhas.\nEmpurre para cima sem travar os cotovelos.\nAbdômen firme para não arquear a lombar."},
-  {id:"sb5",name:"Crucifixo na polia alta",sets:3,reps:"12-15",kg:0,rest:60,how:"Um passo à frente, tronco levemente inclinado.\nTraga as mãos para baixo e para o centro, cotovelos levemente dobrados.\nVolte abrindo até sentir alongar o peito."},
-  {id:"sb6",name:"Elevação lateral unilateral na polia",sets:3,reps:"12-15",kg:0,rest:45,how:"Polia baixa, cabo passando pela frente do corpo.\nSuba o braço para o lado até a linha do ombro.\nDesça devagar. Faça todas as reps de um lado e depois do outro."},
-  {id:"sb7",name:"Face pull",sets:3,reps:"12-15",kg:0,rest:60,how:"Corda na altura do rosto.\nPuxe em direção à testa abrindo os cotovelos para fora.\nGire as mãos para trás no final e segure 1 segundo."},
-  {id:"sb8",name:"Rosca martelo",sets:3,reps:"10-12",kg:0,rest:0,ss:"bs1",how:"Palmas viradas uma para a outra.\nSuba sem mexer o cotovelo.\nEm seguida, sem descanso, vá para o tríceps francês."},
-  {id:"sb9",name:"Tríceps francês com halter",sets:3,reps:"10-12",kg:0,rest:90,ss:"bs1",how:"Halter atrás da cabeça, cotovelos apontados para cima.\nEstenda os braços sem abrir os cotovelos.\nDesça devagar. Descanse só depois deste exercício."}]}
-]};
-
+const SAMPLE={"v": 3, "cfg": {"title": "Meu treino", "goal": 3, "f2": 1, "fv": 3}, "workouts": [{"id": "TA", "name": "Treino A", "focus": "Treino A · Misto", "ex": [{"id": "ta1", "name": "Prancha frontal isométrica", "scheme": "2x60-90", "kg": 0, "rest": 45, "how": "Antebraços no chão, cotovelos embaixo dos ombros.\nCorpo reto da cabeça aos pés, abdômen e glúteos contraídos.\nNão deixe o quadril cair nem subir. Respire normalmente.", "unit": "s"}, {"id": "ta2", "name": "Prancha lateral isométrica", "scheme": "2x60-90", "kg": 0, "rest": 45, "how": "Cotovelo embaixo do ombro, pés um sobre o outro.\nQuadril alto, corpo em linha reta.\nFaça o tempo de um lado e depois do outro (cada lado conta como uma série).", "unit": "s"}, {"id": "ta3", "name": "Crucifixo no cross (puxar para baixo)", "scheme": "2x10 + 2x8", "kg": 0, "rest": 75, "how": "Polias altas, um passo à frente, tronco levemente inclinado.\nTraga as mãos para baixo e para o centro com os cotovelos levemente dobrados.\nVolte abrindo devagar até sentir alongar o peito."}, {"id": "ta4", "name": "Peitoral fly biarticulado", "scheme": "2x10 + 2x8", "kg": 0, "rest": 75, "how": "Regule o banco para as pegadas ficarem na altura do peito.\nFeche apertando o peito, cotovelos levemente dobrados.\nVolte devagar até sentir alongar."}, {"id": "ta5", "name": "Puxada biarticulada, pegada neutra", "scheme": "4x10", "kg": 0, "rest": 90, "how": "Peito aberto, ombros para baixo.\nPuxe levando os cotovelos em direção ao quadril.\nVolte devagar até esticar os braços."}, {"id": "ta6", "name": "Puxada frente, pegada pronada", "scheme": "4x10", "kg": 0, "rest": 90, "how": "Pegada um pouco mais aberta que os ombros.\nPuxe a barra até o alto do peito, cotovelos para baixo e para trás.\nSuba controlando, sem balançar o tronco."}, {"id": "ta7", "name": "Elevação lateral", "scheme": "1x15 + 1x12 + 2x8", "kg": 0, "rest": 60, "how": "Tronco levemente à frente, cotovelos um pouco dobrados.\nSuba os braços para o lado até a linha dos ombros.\nAumente a carga a cada série (15, 12, 8, 8). Desça devagar."}, {"id": "ta8", "name": "Elevação lateral com estribo na polia baixa", "scheme": "3x12", "kg": 0, "rest": 45, "how": "Polia baixa, cabo passando pela frente do corpo.\nSuba o braço para o lado até a linha do ombro.\nDesça devagar. Faça um lado e depois o outro."}, {"id": "ta9", "name": "Rosca direta com barra na polia baixa", "scheme": "3x12", "kg": 0, "rest": 60, "how": "Cotovelos colados ao lado do corpo.\nSuba a barra sem jogar o tronco para trás.\nDesça controlando, mantendo tensão no cabo."}, {"id": "ta10", "name": "Rosca alternada neutra (martelo)", "scheme": "3x10", "kg": 0, "rest": 60, "how": "Palmas viradas uma para a outra.\nSuba um braço de cada vez sem mexer o cotovelo.\nDesça devagar antes de trocar de braço."}, {"id": "ta11", "name": "Tríceps com corda", "scheme": "3x12", "kg": 0, "rest": 60, "how": "Cotovelos colados ao corpo.\nEmpurre a corda para baixo e abra as mãos no final.\nVolte só até o antebraço ficar paralelo ao chão."}]}, {"id": "TB", "name": "Treino B", "focus": "Treino B · Inferiores", "ex": [{"id": "tb1", "name": "Flexora sentada", "scheme": "2x15 + 2x8", "kg": 0, "rest": 75, "how": "Joelho alinhado com o eixo da máquina, coxa presa no apoio.\nPuxe os calcanhares para baixo e para trás.\nAumente a carga nas séries de 8. Volte devagar."}, {"id": "tb2", "name": "Extensora unilateral", "scheme": "2x8", "kg": 0, "rest": 60, "how": "Uma perna de cada vez, joelho alinhado com o eixo.\nEstenda a perna e segure 1 segundo no topo.\nDesça controlando. Cada perna conta a série."}, {"id": "tb3", "name": "Extensora bilateral", "scheme": "2x15", "kg": 0, "rest": 60, "how": "Joelhos alinhados com o eixo da máquina.\nEstenda as pernas e segure 1 segundo no topo.\nDesça controlando."}, {"id": "tb4", "name": "Leg press 45°", "scheme": "3x12", "kg": 0, "rest": 90, "how": "Lombar e quadril colados no encosto.\nDesça até uns 90° no joelho sem o quadril sair do banco.\nEmpurre sem travar os joelhos."}, {"id": "tb5", "name": "Agachamento hack na máquina", "scheme": "3x12", "kg": 0, "rest": 90, "how": "Pés no meio da plataforma, largura dos ombros.\nDesça até pelo menos 90° no joelho, joelhos na direção dos pés.\nSuba empurrando a plataforma, sem travar os joelhos."}, {"id": "tb6", "name": "Cadeira abdutora (glúteo máximo)", "scheme": "3x12", "kg": 0, "rest": 60, "how": "Tronco levemente inclinado à frente para focar o glúteo.\nAbra as pernas contra a resistência e segure 1 segundo.\nVolte devagar sem deixar as placas baterem."}, {"id": "tb7", "name": "Panturrilha sentado", "scheme": "3x12", "kg": 0, "rest": 45, "how": "Joelhos embaixo do apoio, ponta dos pés na plataforma.\nSuba o máximo e segure 1 segundo.\nDesça até alongar bem."}, {"id": "tb8", "name": "Panturrilha em pé linear", "scheme": "3x12-15", "kg": 0, "rest": 45, "how": "Ponta dos pés na plataforma, joelhos esticados.\nSuba o máximo e segure 1 segundo.\nDesça até alongar bem."}, {"id": "tb9", "name": "Abdominal em pé na polia", "scheme": "3x12", "kg": 0, "rest": 45, "how": "Corda na polia alta, mãos perto da cabeça.\nEnrole o tronco para baixo contraindo o abdômen, sem mexer o quadril.\nVolte devagar."}]}, {"id": "TC", "name": "Treino C", "focus": "Treino C", "ex": [{"id": "tc1", "name": "Abdominal reto", "scheme": "2x15", "kg": 0, "rest": 45, "how": "Lombar no chão, mãos atrás da cabeça sem puxar o pescoço.\nSuba o tronco contraindo o abdômen.\nDesça devagar."}, {"id": "tc2", "name": "Abdominal infra", "scheme": "2x15", "kg": 0, "rest": 45, "how": "Lombar colada no chão ou no banco.\nSuba as pernas tirando o quadril do apoio no final.\nDesça devagar sem relaxar o abdômen."}, {"id": "tc3", "name": "Supino declinado biarticulado", "scheme": "4x8", "kg": 0, "rest": 90, "how": "Costas apoiadas, escápulas juntas.\nEmpurre as pegadas para frente e para baixo.\nVolte controlando até sentir alongar o peito."}, {"id": "tc4", "name": "Supino inclinado com halteres", "scheme": "4x8", "kg": 0, "rest": 90, "how": "Banco a uns 30°.\nDesça os halteres até a linha do peito, cotovelos uns 45° do corpo.\nSuba aproximando os halteres sem bater."}, {"id": "tc5", "name": "Remada articulada neutra, unilateral", "scheme": "4x8", "kg": 0, "rest": 75, "how": "Peito apoiado, pegada neutra, um braço de cada vez.\nPuxe levando o cotovelo para trás e junte a escápula.\nVolte devagar alongando as costas."}, {"id": "tc6", "name": "Remada baixa pronada", "scheme": "2x12 + 2x8", "kg": 0, "rest": 90, "how": "Peito para frente, coluna reta, pegada pronada.\nPuxe a barra até a barriga com os cotovelos abertos.\nVolte esticando os braços sem curvar as costas."}, {"id": "tc7", "name": "Elevação frontal na polia baixa, barra supinada", "scheme": "3x12", "kg": 0, "rest": 60, "how": "De costas para a polia ou de frente, barra com pegada supinada.\nSuba a barra até a altura dos ombros com os braços quase esticados.\nDesça devagar, sem embalo."}, {"id": "tc8", "name": "Desenvolvimento na máquina, pegada neutra", "scheme": "2x10 + 2x8", "kg": 0, "rest": 75, "how": "Costas apoiadas, pegadas na altura dos ombros.\nEmpurre para cima sem travar os cotovelos.\nDesça controlando até a linha das orelhas."}, {"id": "tc9", "name": "Rosca concentrada com halter", "scheme": "3x10", "kg": 0, "rest": 60, "how": "Sentado, cotovelo apoiado na parte interna da coxa.\nSuba o halter sem mexer o braço.\nDesça devagar até quase esticar."}, {"id": "tc10", "name": "Tríceps pulley", "scheme": "3x12", "kg": 0, "rest": 60, "how": "Cotovelos colados ao corpo.\nEmpurre a barra para baixo até esticar os braços.\nVolte só até o antebraço ficar paralelo ao chão."}, {"id": "tc11", "name": "Tríceps unilateral", "scheme": "3x10", "kg": 0, "rest": 45, "how": "Na polia, um braço de cada vez, cotovelo parado ao lado do corpo.\nEstenda o braço até o final.\nVolte devagar e troque de braço."}]}]};
+function parseScheme(str){const g=[...String(str||"").matchAll(/(\d+)\s*[x×]\s*(\d+(?:\s*[-–]\s*\d+)?)/gi)];if(!g.length)return null;const rt=[];
+  g.forEach(m=>{const r=m[2].replace(/\s/g,"").replace("–","-");for(let k=0;k<+m[1];k++)rt.push(r)});
+  const ns=rt.flatMap(x=>x.split("-").map(Number)),mn=Math.min(...ns),mx=Math.max(...ns);return {sets:rt.length,rt,reps:mn===mx?String(mn):mn+"-"+mx}}
+function applyScheme(e){const p=parseScheme(e.scheme);if(p){e.sets=p.sets;e.rt=p.rt;e.reps=p.reps}else{delete e.rt;delete e.scheme}}
+SAMPLE.workouts.forEach(w=>w.ex.forEach(applyScheme));
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtKg=n=>(Math.round(n*10)/10).toString().replace(".",",");
@@ -453,6 +431,13 @@ const nrm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
 function ytId(u){const m=String(u||"").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:null}
 function videoFor(e){if(e.link){const id=ytId(e.link);return id?{id,title:"Seu vídeo",mine:1,short:/shorts\//.test(e.link)}:null}
   const n=nrm(e.name);for(const v of VIDS)if(v[0].test(n))return {id:v[1],title:v[2],short:!!v[3]};return null}
+const GIFS=[[/supino.*smith/,"Smith_Machine_Bench_Press"],[/supino.*inclinad.*halter/,"Incline_Dumbbell_Press"],[/supino.*inclinad/,"Barbell_Incline_Bench_Press_-_Medium_Grip"],[/supino.*declinad.*(articulad|maquina)/,"Leverage_Decline_Chest_Press"],[/supino.*declinad.*halter/,"Decline_Dumbbell_Bench_Press"],[/supino.*declinad/,"Decline_Barbell_Bench_Press"],[/supino.*halter/,"Dumbbell_Bench_Press"],[/supino.*maquina|chest press/,"Machine_Bench_Press"],[/supino|bench press/,"Barbell_Bench_Press_-_Medium_Grip"],[/crucifixo invers|voador invers/,"Reverse_Machine_Flyes"],[/crossover|cross over|crucifixo.*(polia|cabo|cross)/,"Cable_Crossover"],[/peitoral fly|fly biarticulad|\bfly\b/,"Butterfly"],[/crucifixo.*maquina|peck|voador|peitoral.*maquina/,"Butterfly"],[/crucifixo.*inclinad/,"Incline_Dumbbell_Flyes"],[/crucifixo/,"Dumbbell_Flyes"],[/puxada.*(neutra|triangulo)|maquina nova/,"V-Bar_Pulldown"],[/puxada.*supinad|puxada invers/,"Underhand_Cable_Pulldowns"],[/puxada.*fechad/,"Close-Grip_Front_Lat_Pulldown"],[/barra fixa|pull ?up|graviton/,"Pullups"],[/puxada|pulldown|^pulley/,"Wide-Grip_Lat_Pulldown"],[/remada.*maquina|remada articulada/,"Leverage_Iso_Row"],[/remada baixa|remada sentad|triangulo|seated row/,"Seated_Cable_Rows"],[/serrote|remada unilateral/,"One-Arm_Dumbbell_Row"],[/remada|\brow\b/,"Bent_Over_Barbell_Row"],[/face pull/,"Face_Pull"],[/elevacao lateral.*polia/,"Cable_Seated_Lateral_Raise"],[/elevacao lateral|lateral raise/,"Side_Lateral_Raise"],[/elevacao frontal.*(polia|cabo)/,"Front_Cable_Raise"],[/elevacao frontal/,"Front_Dumbbell_Raise"],[/arnold/,"Arnold_Dumbbell_Press"],[/desenvolvimento.*maquina/,"Leverage_Shoulder_Press"],[/desenvolvimento.*barra|militar/,"Barbell_Shoulder_Press"],[/desenvolvimento|shoulder press/,"Dumbbell_Shoulder_Press"],[/testa.*polia|polia.*testa/,"Cable_Lying_Triceps_Extension"],[/testa|skull/,"EZ-Bar_Skullcrusher"],[/frances.*corda|corda.*frances/,"Cable_Rope_Overhead_Triceps_Extension"],[/frances/,"Standing_Dumbbell_Triceps_Extension"],[/coice/,"Tricep_Dumbbell_Kickback"],[/triceps.*corda|\bcorda\b/,"Triceps_Pushdown_-_Rope_Attachment"],[/mergulho|paralela(?!.*perna)/,"Dips_-_Triceps_Version"],[/triceps|pushdown/,"Triceps_Pushdown"],[/martelo.*alternad|alternad.*martelo/,"Alternate_Hammer_Curl"],[/martelo/,"Hammer_Curls"],[/scott/,"Preacher_Curl"],[/concentrad/,"Concentration_Curls"],[/rosca.*(polia|cabo)/,"Standing_Biceps_Cable_Curl"],[/rosca.*inclinad|rosca 45/,"Incline_Dumbbell_Curl"],[/rosca.*\b(w|ez)\b|barra w/,"EZ-Bar_Curl"],[/rosca direta|rosca.*barra/,"Barbell_Curl"],[/rosca|biceps|curl/,"Dumbbell_Bicep_Curl"],[/hack/,"Hack_Squat"],[/sumo/,"Plie_Dumbbell_Squat"],[/bulgaro|afundo|split/,"Split_Squat_with_Dumbbells"],[/avanco|passada|lunge/,"Dumbbell_Lunges"],[/agach|squat/,"Barbell_Squat"],[/leg press|leg 45|\bleg\b/,"Leg_Press"],[/extensora.*unilateral/,"Single-Leg_Leg_Extension"],[/extensora/,"Leg_Extensions"],[/mesa flexora|flexora deitad/,"Lying_Leg_Curls"],[/flexora/,"Seated_Leg_Curl"],[/stiff.*halter/,"Stiff-Legged_Dumbbell_Deadlift"],[/stiff/,"Stiff-Legged_Barbell_Deadlift"],[/rdl|romeno/,"Romanian_Deadlift"],[/terra|deadlift/,"Barbell_Deadlift"],[/pelvica|hip thrust/,"Barbell_Hip_Thrust"],[/abdutora/,"Thigh_Abductor"],[/adutora/,"Thigh_Adductor"],[/panturrilha.*sentad/,"Seated_Calf_Raise"],[/panturrilha|gemeos|calf/,"Standing_Calf_Raises"],[/abdominal.*(polia|cabo)/,"Cable_Crunch"],[/infra|elevacao de pernas/,"Flat_Bench_Lying_Leg_Raise"],[/abdominal|crunch/,"Crunches"],[/prancha lateral|side plank/,"Side_Bridge"],[/prancha|plank/,"Plank"],[/flexao|push ?up/,"Pushups"],[/encolhimento|shrug/,"Dumbbell_Shrug"],[/pull ?over/,"Straight-Arm_Dumbbell_Pullover"]];
+function gifFor(e){const n=nrm(e.name);for(const g of GIFS)if(g[0].test(n))return g[1];return null}
+function mediaBox(e){const g=gifFor(e);if(e.link&&ytId(e.link))return ytBox(e);
+  if(!g)return ytBox(e)+`<svg class="anim" viewBox="12 -2 176 152" role="img" aria-label="Animação de ${esc(e.name)}" data-k="${esc(animKey(e))}" data-n="${esc(e.name)}"></svg>`;
+  const v=videoFor(e);
+  return `<img class="gif" src="gif/${esc(g)}.gif" alt="Execução de ${esc(e.name)}" loading="lazy">
+  <p class="acap">GIF escolhido pelo nome do exercício · imagens Free Exercise DB (domínio público)${v?` · <a class="vid" style="min-height:0;display:inline" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">ver vídeo no YouTube</a>`:""}</p>`}
 function ytBox(e){const v=videoFor(e);if(!v)return "";
   return `<div class="yt ${v.short?"v":""}" data-yt="${esc(v.id)}"><div class="ph">▶ Carregando vídeo…</div></div>
   <p class="acap">Vídeo: ${esc(v.title)}${v.mine?"":" · escolhido pelo nome"} · <a class="vid" style="min-height:0;display:inline" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">abrir no YouTube</a></p>`}
@@ -528,24 +513,22 @@ function exCard(e){
     return `<div class="tr ${r.ok?"ok":""} ty-${r.t}"><button class="st" data-ty="${esc(e.id)}" data-i="${i}" aria-label="Tipo da série (normal, aquecimento ou drop)">${lab}</button>
     <span class="pv">${p?fmtKg(p.kg)+" × "+p.reps:"—"}</span>
     <input class="ik" data-k="${esc(e.id)}" data-i="${i}" type="number" inputmode="decimal" step="0.5" min="0" value="${r.kg===""?"":esc(r.kg)}" placeholder="kg" aria-label="Carga da série ${i+1}">
-    <input class="ir" data-r="${esc(e.id)}" data-i="${i}" type="number" inputmode="numeric" min="0" value="${esc(r.reps)}" placeholder="${esc(p&&p.reps?p.reps:repsNum(e.reps)||"")}" aria-label="Repetições da série ${i+1}">
+    <input class="ir" data-r="${esc(e.id)}" data-i="${i}" type="number" inputmode="numeric" min="0" value="${esc(r.reps)}" placeholder="${esc(e.rt?tgt(e,i):(p&&p.reps?p.reps:repsNum(e.reps)||""))}" aria-label="Repetições da série ${i+1}">
     <button class="ck" data-ck="${esc(e.id)}" data-i="${i}" aria-label="Concluir série ${i+1}">✓</button></div>`}).join("");
   return `<article class="ex">
-  <div class="exh"><div><h3>${esc(e.name)}</h3><div class="meta"><span class="mg">${esc(mgOf(e))}</span> ${e.sets} × ${esc(e.reps)} · descanso ${e.rest?e.rest+"s":"no fim do bi-set"}</div>
+  <div class="exh">${gifFor(e)?`<img class="thm" src="gif/${esc(gifFor(e))}.gif" alt="" loading="lazy" data-howof="${esc(e.id)}">`:""}<div style="flex:1"><h3>${esc(e.name)}</h3><div class="meta"><span class="mg">${esc(mgOf(e))}</span> ${esc(e.scheme||(e.sets+" × "+e.reps))}${e.unit==="s"?" seg":""} · descanso ${e.rest?e.rest+"s":"no fim do bi-set"}</div>
   ${plateTxt(e)}</div>
   ${edit?`<div class="tools"><button data-up="${esc(e.id)}" aria-label="Subir">↑</button><button data-down="${esc(e.id)}" aria-label="Descer">↓</button><button data-edit="${esc(e.id)}" aria-label="Editar">✎</button></div>`:`<div class="tools"><button data-edit="${esc(e.id)}" aria-label="Editar exercício">✎</button></div>`}</div>
-  ${edit?"":`<div class="tbl"><div class="th"><span>Série</span><span>Anterior</span><span>kg</span><span>Reps</span><span>✓</span></div>${rows}</div>
+  ${edit?"":`<div class="tbl"><div class="th"><span>Série</span><span>Anterior</span><span>kg</span><span>${e.unit==="s"?"Seg":"Reps"}</span><span>✓</span></div>${rows}</div>
   <div class="setbtns"><button data-addset="${esc(e.id)}">+ Série</button><button data-delset="${esc(e.id)}">− Série</button></div>`}
   ${sugTxt(e)}
   ${e.note?`<p class="exnote">📝 ${esc(e.note)}</p>`:""}
   <details data-ex="${esc(e.id)}"><summary>Como fazer</summary>
-  ${ytBox(e)}
-  <svg class="anim" viewBox="12 -2 176 152" role="img" aria-label="Animação de ${esc(e.name)}" data-k="${esc(animKey(e))}" data-n="${esc(e.name)}"></svg>
-  <p class="acap">Animação: ${esc(ANIM.P[animKey(e)].name)}${e.anim?"":" · escolhida pelo nome"}</p>
+  ${mediaBox(e)}
   ${e.media?(isVid(e.media)?`<video class="media" data-mid="${esc(e.media.id)}" src="${mUrl(e.media)}" muted loop playsinline controls preload="metadata"></video>`:`<img class="media" data-mid="${esc(e.media.id)}" src="${mUrl(e.media)}" alt="Execução de ${esc(e.name)}" loading="lazy">`):""}
   <p class="how">${esc(e.how||"Sem instruções ainda. Toque em ✎ para escrever.")}</p>
   ${videoFor(e)?"":`<a class="vid" href="${esc(ytUrl(e))}" target="_blank" rel="noopener">▶ ${e.link?"Abrir vídeo salvo":"Procurar vídeos no YouTube"}</a>`}
-  <button class="vid" data-edit="${esc(e.id)}" style="margin-left:${videoFor(e)?0:14}px;color:var(--mute)">${videoFor(e)?"Trocar vídeo":"+ Pôr vídeo aqui"}</button></details>
+  <button class="vid" data-edit="${esc(e.id)}" style="margin-left:${videoFor(e)?0:14}px;color:var(--mute)">${(videoFor(e)||gifFor(e))?"Trocar por vídeo":"+ Pôr vídeo aqui"}</button></details>
   </article>`;
 }
 
@@ -582,10 +565,11 @@ const estMin=w=>Math.round(w.ex.reduce((a,e)=>a+e.sets*(40+(+e.rest||60)),0)/60)
 function renderPlan(){
   const n=logs.filter(l=>l.t>=weekStart()).length,goal=Math.max(1,+cfg().goal||3),dow=new Date().getDay(),live=sessLive();
   $("#main").innerHTML=vt("Meu plano",`${n}/${goal} treinos nesta semana`,`<button class="ib" id="cfgB" aria-label="Ajustes">${IC.gear}</button>`)+weekStrip()+
-  (cfg().f2?"":`<div class="banner"><b>Sua ficha nova está pronta</b><span>Superior A (seg), Inferior (qua) e Superior B (qui). Seu histórico continua salvo.</span><button class="btn p" id="loadF2">Carregar minha ficha</button></div>`)+
+  (cfg().fv===3?"":`<div class="banner"><b>Sua ficha nova está pronta</b><span>Treino A (misto), Treino B (inferiores) e Treino C. Seu histórico continua salvo.</span><button class="btn p" id="loadF2">Carregar minha ficha</button></div>`)+
   `<div class="sec">Meus treinos <button id="newW">+ Criar treino</button></div>`+
-  plan.workouts.map(w=>{const mg=[...new Set(w.ex.map(mgOf))],inProg=w.ex.some(anyDone),today=w.day===dow;
-    return `<div class="pc ${today?"td":""}"><h3><span>${esc(w.focus||w.name)}</span>${today?`<span class="tag">Hoje</span>`:w.day!=null?`<span class="meta">${DOW[w.day]}</span>`:""}</h3>
+  (()=>{const li=logs[0]?plan.workouts.findIndex(x=>x.id===logs[0].wid):-1;window._nextW=(plan.workouts[(li+1)%Math.max(1,plan.workouts.length)]||{}).id;return ""})()+
+  plan.workouts.map(w=>{const mg=[...new Set(w.ex.map(mgOf))],inProg=w.ex.some(anyDone),today=w.day===dow,nxt=!plan.workouts.some(x=>x.day===dow)&&w.id===window._nextW;
+    return `<div class="pc ${today||nxt?"td":""}"><h3><span>${esc(w.focus||w.name)}</span>${today?`<span class="tag">Hoje</span>`:nxt?`<span class="tag">Próximo</span>`:w.day!=null?`<span class="meta">${DOW[w.day]}</span>`:""}</h3>
     <div class="meta">${w.ex.length} exercícios • ${estMin(w)} min</div>
     <div class="mgs">${mg.slice(0,4).map(g=>`<i>${esc(g)}</i>`).join("")}${mg.length>4?`<i>+${mg.length-4}</i>`:""}</div>
     <button class="go ${inProg?"prog":""}" data-start="${esc(w.id)}">${inProg?(live?"Continuar treino":"Treino não finalizado — abrir"):"Iniciar treino"}</button></div>`}).join("")}
@@ -600,8 +584,7 @@ function renderExs(){const it=libItems(),q=nrm(libQ);const f=q?it.filter(x=>nrm(
   const qi=$("#libQ");qi.oninput=()=>{libQ=qi.value;const p=qi.selectionStart;renderExs();const n=$("#libQ");n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
 function libDialog(name){const x=libItems().find(i=>i.name===name);if(!x)return;const e=x.ref||{id:"tmp",name:x.name,sets:3,reps:"10-12",rest:60,kg:0};
   $("#frm").innerHTML=`<h2>${esc(x.name)}</h2><p class="meta" style="margin:0"><span class="mg">${esc(x.mg)}</span></p>
-  <details open class="dlgd"><summary style="display:none">Como fazer</summary>${ytBox(e)}
-  <svg class="anim" viewBox="12 -2 176 152" role="img" aria-label="Animação de ${esc(x.name)}" data-k="${esc(animKey(e))}" data-n="${esc(x.name)}"></svg>
+  <details open class="dlgd"><summary style="display:none">Como fazer</summary>${mediaBox(e)}
   ${e.how?`<p class="how">${esc(e.how)}</p>`:""}</details>
   ${x.ref?"":`<label>Adicionar ao treino<select id="lW">${plan.workouts.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("")}</select></label>`}
   <div class="btns"><span></span><div style="display:flex;gap:10px"><button type="button" class="btn" id="lC">Fechar</button>${x.ref?"":`<button class="btn p">Adicionar</button>`}</div></div>`;
@@ -714,6 +697,7 @@ function clock(ms){const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor
 function showSess(){const a=sessLive(),txt=a?"⏱ "+clock(Date.now()-a):"";document.querySelectorAll(".sesst").forEach(el=>{el.textContent=txt})}
 setInterval(showSess,1000);
 const repsNum=r=>{const n=String(r||"").match(/\d+(?:[.,]\d+)?/g);if(!n)return 0;const v=n.slice(0,2).map(x=>+x.replace(",","."));return Math.round(v.reduce((a,b)=>a+b,0)/v.length)};
+const tgt=(e,i)=>e.rt&&e.rt[i]!=null?e.rt[i]:e.reps;
 const volOf=ex=>ex.reduce((a,e)=>a+exStats(e).vol,0);
 const kgFmt=n=>Math.round(n).toLocaleString("pt-BR");
 let actx=null,wl=null;
@@ -728,6 +712,7 @@ function exDialog(e){
   const isNew=!e;e=e||{id:"x"+Date.now().toString(36),name:"",sets:3,reps:"10",kg:10,rest:60,how:""};
   $("#frm").innerHTML=`<h2>${isNew?"Novo exercício":"Editar exercício"}</h2>
   <label>Nome<input id="fN" value="${esc(e.name)}" required list="exlist" autocomplete="off"></label>
+  <label>Esquema de séries (opcional, ex.: 2x10 + 2x8 — substitui Séries e Reps)<input id="fSc" value="${esc(e.scheme||"")}" placeholder="2x10 + 2x8"></label>
   <datalist id="exlist">${[...new Set(VIDS.map(v=>v[2]))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
   <div class="g2"><label>Grupo muscular<select id="fMg"><option value="">Automático (${esc(mgOf({name:e.name}))})</option>${MGS.map(g=>`<option ${e.mg===g?"selected":""}>${g}</option>`).join("")}</select></label>
   <label class="sw" style="align-self:end;min-height:44px">Bi-set com o próximo<input type="checkbox" id="fSS" ${(()=>{const w=W(),i=w.ex.indexOf(e),nx=w.ex[i+1];return !isNew&&nx&&e.ss&&nx.ss===e.ss?"checked":""})()}></label></div>
@@ -742,7 +727,7 @@ function exDialog(e){
    <input type="file" id="fF" accept="image/*,video/*" ${assets?"":"disabled"}></div>
   ${assets?"":`<p class="note" style="margin:0">Envio de vídeo indisponível agora (abra logado no Claude).</p>`}
   <label>Anotação (regulagem do banco, pegada, altura do banco…)<input id="fNote" value="${esc(e.note||"")}"></label>
-  <label>Link do YouTube (opcional — troca o vídeo automático por esse)<input id="fL" type="url" inputmode="url" placeholder="https://" value="${esc(e.link||"")}"></label>
+  <label>Link do YouTube (opcional — mostra esse vídeo no lugar do GIF)<input id="fL" type="url" inputmode="url" placeholder="https://" value="${esc(e.link||"")}"></label>
   <div class="btns">${isNew?"<span></span>":`<button type="button" class="btn d" id="fDel">Apagar</button>`}<div style="display:flex;gap:10px"><button type="button" class="btn" id="fCancel">Cancelar</button><button class="btn p" id="fOk">Salvar</button></div></div>`;
   const d=$("#dlg");d.showModal();
   $("#fCancel").onclick=()=>d.close();
@@ -765,6 +750,7 @@ function exDialog(e){
     Object.assign(e,{name:n,sets:Math.min(12,Math.max(1,+$("#fS").value||3)),reps:$("#fR").value.trim()||"10",kg:Math.max(0,+$("#fK").value||0),rest:Math.max(0,+$("#fD").value||60),step:Math.max(0.5,+$("#fP").value||stepOf(e)),how:$("#fH").value.trim(),note:$("#fNote").value.trim(),link:/^https:\/\//.test(link)?link:"",media});
     if(!media)delete e.media;
     if(am)e.anim=am;else if(!needAnim||oldName!==n)delete e.anim;
+    {const sc=$("#fSc").value.trim();if(sc&&parseScheme(sc)){e.scheme=sc;applyScheme(e)}else{delete e.scheme;delete e.rt}}
     const mgv=$("#fMg").value;if(mgv)e.mg=mgv;else delete e.mg;const ssv=$("#fSS").checked;
     if(!anyDone(e))delete done[e.id];
     if(isNew)W().ex.push(e);
@@ -919,7 +905,7 @@ document.addEventListener("click",ev=>{
   else if(b.dataset.adj)setsDialog(find(b.dataset.adj));
   else if(b.dataset.sug){const e=find(b.dataset.sug);const base=Math.max(+e.kg||0,...prevSets(e).filter(q=>q.t!=="w").map(q=>+q.kg||0));e.kg=Math.round((base+stepOf(e))*10)/10;rowsOf(e).forEach(r=>{if(!r.ok&&r.t!=="w")r.kg=e.kg});keepRows();save();render();toast("Carga atualizada")}
   else if(b.dataset.ck){const e=find(b.dataset.ck),R=rowsOf(e),r=R[+b.dataset.i];if(!r)return;r.ok=!r.ok;
-    if(r.ok){const p=prevSets(e)[+b.dataset.i];if(r.kg===""||r.kg==null)r.kg=p?p.kg:(+e.kg||0);if(r.reps===""||r.reps==null)r.reps=p&&p.reps?p.reps:repsNum(e.reps);
+    if(r.ok){const p=prevSets(e)[+b.dataset.i];if(r.kg===""||r.kg==null)r.kg=p?p.kg:(+e.kg||0);if(r.reps===""||r.reps==null)r.reps=e.rt?repsNum(tgt(e,+b.dataset.i)):(p&&p.reps?p.reps:repsNum(e.reps));
       r.at=Date.now();unlockAudio();keepAwake(true);
       const g=groupOf(w,e),gi=g.indexOf(e);
       if(g.length>1&&gi<g.length-1)toast("Bi-set: agora "+g[gi+1].name);else startRest(e.rest||60)}
@@ -928,7 +914,7 @@ document.addEventListener("click",ev=>{
   else if(b.dataset.addset){const e=find(b.dataset.addset),R=rowsOf(e),l=R[R.length-1];R.push({kg:l?l.kg:(+e.kg||""),reps:"",t:"n",ok:false});keepRows();render()}
   else if(b.dataset.delset){const e=find(b.dataset.delset),R=rowsOf(e);let k=R.length-1;while(k>=0&&R[k].ok)k--;if(k<0||R.length<2){toast("Não há série livre para remover");return}R.splice(k,1);keepRows();render()}
   else if(b.id==="loadF2"){if(!b.dataset.c){b.dataset.c="1";b.textContent="Toque de novo para trocar a ficha";return}
-    const c=cfg();plan.workouts=structuredClone(SAMPLE.workouts);c.f2=1;done={};keepRows();const tw=plan.workouts.find(x=>x.day===new Date().getDay());cur=(tw||plan.workouts[0]).id;LS.set("tr_tab",cur);save();render();toast("Ficha carregada 💪")}
+    const c=cfg();plan.workouts=structuredClone(SAMPLE.workouts);c.f2=1;c.fv=3;done={};keepRows();const tw=plan.workouts.find(x=>x.day===new Date().getDay());cur=(tw||plan.workouts[0]).id;LS.set("tr_tab",cur);save();render();toast("Ficha carregada 💪")}
   else if(b.id==="navP"){view="prog";render();window.scrollTo(0,0)}
   else if(b.dataset.delbw){plan.bw=(plan.bw||[]).filter(x=>String(x.t)!==b.dataset.delbw);save();render()}
   else if(b.id==="cancelS"){if(b.dataset.c){S=null;keepS();stopRest();keepAwake(false);w.ex.forEach(e=>delete done[e.id]);LS.set("tr_done",done);showSess();render();toast("Treino cancelado")}else{b.dataset.c="1";b.textContent="Toque de novo para cancelar — nada será salvo"}}
@@ -944,6 +930,7 @@ function loop(ts){for(const v of document.querySelectorAll("details[open] svg.an
     v.innerHTML='<line class="gr" x1="12" y1="141" x2="188" y2="141"/>'+ANIM.draw(v.dataset.k,u,v.dataset.n)}
   requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-howof]");if(!t)return;const d=document.querySelector(`details[data-ex="${CSS.escape(t.dataset.howof)}"]`);if(d){d.open=!d.open;if(d.open)d.scrollIntoView({block:"nearest",behavior:"smooth"})}});
 document.addEventListener("input",ev=>{const t=ev.target;if(!t.dataset||(!t.dataset.k&&!t.dataset.r))return;const w=W();const e=w&&w.ex.find(x=>x.id===(t.dataset.k||t.dataset.r));if(!e)return;
   const R=rowsOf(e),i=+t.dataset.i,r=R[i];if(!r)return;
   if(t.dataset.k){const old=r.kg;r.kg=t.value;if(r.t!=="w")for(let j=i+1;j<R.length;j++){if(R[j].ok||R[j].t==="w")continue;if(R[j].kg===old||R[j].kg===""||String(R[j].kg)===String(old)){R[j].kg=t.value;const el=document.querySelector(`input[data-k="${CSS.escape(e.id)}"][data-i="${j}"]`);if(el)el.value=t.value}}}
