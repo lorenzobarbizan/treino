@@ -127,6 +127,7 @@ details[open] summary::before{content:"–"}
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .up input[type=file]{padding:8px}
 .gif{display:block;width:100%;height:auto;border-radius:14px;margin:6px 0 4px;background:#000}
+.gif+.anim.fb{display:none}
 .thm{width:58px;height:58px;object-fit:cover;border-radius:12px;flex:none;background:#000;cursor:pointer}
 .yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 4px}
 .yt.v{aspect-ratio:9/16;max-width:300px;margin-inline:auto}
@@ -436,7 +437,7 @@ function gifFor(e){const n=nrm(e.name);for(const g of GIFS)if(g[0].test(n))retur
 function mediaBox(e){const g=gifFor(e);if(e.link&&ytId(e.link))return ytBox(e);
   if(!g)return ytBox(e)+`<svg class="anim" viewBox="12 -2 176 152" role="img" aria-label="Animação de ${esc(e.name)}" data-k="${esc(animKey(e))}" data-n="${esc(e.name)}"></svg>`;
   const v=videoFor(e);
-  return `<img class="gif" src="gif/${esc(g)}.gif" alt="Execução de ${esc(e.name)}" loading="lazy">
+  return `<img class="gif" src="gif/${esc(g)}.gif" alt="Execução de ${esc(e.name)}" loading="lazy" onerror="this.remove()"><svg class="anim fb" viewBox="12 -2 176 152" role="img" aria-label="Animação de ${esc(e.name)}" data-k="${esc(animKey(e))}" data-n="${esc(e.name)}"></svg>
   <p class="acap">GIF escolhido pelo nome do exercício · imagens Free Exercise DB (domínio público)${v?` · <a class="vid" style="min-height:0;display:inline" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">ver vídeo no YouTube</a>`:""}</p>`}
 function ytBox(e){const v=videoFor(e);if(!v)return "";
   return `<div class="yt ${v.short?"v":""}" data-yt="${esc(v.id)}"><div class="ph">▶ Carregando vídeo…</div></div>
@@ -516,7 +517,7 @@ function exCard(e){
     <input class="ir" data-r="${esc(e.id)}" data-i="${i}" type="number" inputmode="numeric" min="0" value="${esc(r.reps)}" placeholder="${esc(e.rt?tgt(e,i):(p&&p.reps?p.reps:repsNum(e.reps)||""))}" aria-label="Repetições da série ${i+1}">
     <button class="ck" data-ck="${esc(e.id)}" data-i="${i}" aria-label="Concluir série ${i+1}">✓</button></div>`}).join("");
   return `<article class="ex">
-  <div class="exh">${gifFor(e)?`<img class="thm" src="gif/${esc(gifFor(e))}.gif" alt="" loading="lazy" data-howof="${esc(e.id)}">`:""}<div style="flex:1"><h3>${esc(e.name)}</h3><div class="meta"><span class="mg">${esc(mgOf(e))}</span> ${esc(e.scheme||(e.sets+" × "+e.reps))}${e.unit==="s"?" seg":""} · descanso ${e.rest?e.rest+"s":"no fim do bi-set"}</div>
+  <div class="exh">${gifFor(e)?`<img class="thm" src="gif/${esc(gifFor(e))}.gif" alt="" loading="lazy" data-howof="${esc(e.id)}" onerror="this.remove()">`:""}<div style="flex:1"><h3>${esc(e.name)}</h3><div class="meta"><span class="mg">${esc(mgOf(e))}</span> ${esc(e.scheme||(e.sets+" × "+e.reps))}${e.unit==="s"?" seg":""} · descanso ${e.rest?e.rest+"s":"no fim do bi-set"}</div>
   ${plateTxt(e)}</div>
   ${edit?`<div class="tools"><button data-up="${esc(e.id)}" aria-label="Subir">↑</button><button data-down="${esc(e.id)}" aria-label="Descer">↓</button><button data-edit="${esc(e.id)}" aria-label="Editar">✎</button></div>`:`<div class="tools"><button data-edit="${esc(e.id)}" aria-label="Editar exercício">✎</button></div>`}</div>
   ${edit?"":`<div class="tbl"><div class="th"><span>Série</span><span>Anterior</span><span>kg</span><span>${e.unit==="s"?"Seg":"Reps"}</span><span>✓</span></div>${rows}</div>
